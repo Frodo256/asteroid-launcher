@@ -2,4 +2,6 @@ Asteroid-launcher is a wayland compositor which uses Lipstick from NemoMobile wh
 
 Asteroid-launcher is released under the BSD license and is based on Glacier-Home (released under the BSD license) which is itself based on lipstick-colorful-home(released under MIT provided in COPYING.MIT).
 
--> This is a fork adding some personal features targeting the ticwatch pro.
+-> This is a fork adding some personal features targeting the ticwatch pro. I dont expect anyone to care about this, if you do for some reason. be warnd that this might be janky af and most features will probably be vibecoded.
+
+
