@@ -1,2 +1,8 @@
-build
+build/
+build-*/
+stage/
 i18n/*.qm
+CMakeLists.txt.user
+*.swp
+*.swo
+.DS_Store

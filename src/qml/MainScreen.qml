@@ -195,9 +195,14 @@ Item {
         }
     }
 
+    // Keep the clock binding intact. The compositor's display-on/off signals
+    // used to assign wallClock.enabled directly, which silently destroyed the
+    // binding below and left the watchface ticking while apps were visible.
+    property bool clockForcedOff: false
+
     WallClock {
         id: wallClock
-        enabled: desktop.visible
+        enabled: !clockForcedOff && desktop.visible
         updateFrequency: WallClock.Second
     }
 
@@ -230,9 +235,9 @@ Item {
         target: Lipstick.compositor
         function onDisplayAboutToBeOn() {
             wallClockAmbientTimeout.stop()
-            wallClock.enabled = true
+            clockForcedOff = false
         }
-        function onDisplayAboutToBeOff() { wallClock.enabled = false }
+        function onDisplayAboutToBeOff() { clockForcedOff = true }
         function onDisplayOn() {
             grid.animateIndicators()
             ambientDarken = 0
